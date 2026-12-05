@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 367" font-family="IBM Plex Sans KR, Apple SD Gothic Neo, sans-serif">
+  <rect width="720" height="367" rx="18" fill="#f6f6f4"/>
+  <text x="40" y="62" font-size="26" font-weight="700" fill="#1b1b1b">송금하기</text>
+  <text x="40" y="112" font-size="20" fill="#6b6b6b">보낼 금액</text>
+  <text x="40" y="160" font-size="40" font-weight="700" fill="#1b1b1b">5,000원</text>
+  <rect x="32" y="200" width="656" height="76" rx="14" fill="#fff" stroke="#ff453a" stroke-width="4"/>
+  <text x="56" y="232" font-size="18" fill="#6b6b6b">받는 분 내역 표시</text>
+  <text x="56" y="262" font-size="24" font-weight="700" fill="#1b1b1b" letter-spacing="3">AB2C3D</text>
+  <text x="520" y="250" font-size="18" fill="#ff453a" font-weight="700">← 내 코드</text>
+  <rect x="32" y="296" width="656" height="52" rx="12" fill="#fee500"/>
+  <text x="360" y="330" font-size="22" font-weight="700" fill="#191600" text-anchor="middle">보내기</text>
+</svg>

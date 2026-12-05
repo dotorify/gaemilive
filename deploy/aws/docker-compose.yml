@@ -1,0 +1,32 @@
+# 개미라이브 객장(ant.khclabs.com): 띵동·숨·패패로·또봄과 같은 EC2에서 돈다. HTTPS·wss는 띵동 쪽 Caddy가 맡고
+# (ddingdong-island 저장소 deploy/aws/Caddyfile), 이 컨테이너는 그 네트워크에 gaemi:8080으로 붙는다.
+name: gaemi
+
+services:
+  gaemi:
+    build:
+      context: ../..
+    image: gaemi-server
+    restart: always
+    environment:
+      PORT: "8080"
+      DATA_DIR: /data
+      TRUST_PROXY: "1"        # Caddy가 넘겨 주는 X-Forwarded-For로 IP별 제한
+      DEMO_VISITORS: "0"      # 데모 개미 수 (0이면 진짜 방문자만)
+    # 비밀값(OPERATOR_DEVICE: 운영자 브라우저 키)은 remote-deploy.sh가 Parameter Store /gaemi/*에서 받아 둔다. 없으면 운영자 없이 뜬다
+    env_file:
+      - path: /opt/gaemi/.env
+        required: false
+    # 채팅 기록·메모·방문자·예측 (json 파일)
+    volumes:
+      - /data/gaemi:/data
+    mem_limit: 300m
+    stop_grace_period: 10s
+    networks:
+      default:
+        aliases: [gaemi]
+
+networks:
+  default:
+    name: ddingdong_default
+    external: true

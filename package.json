@@ -1,0 +1,9 @@
+{
+  "name": "korulive-clone",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "3D 개미 객장: 삼성전자·SK하이닉스 1분봉 전광판 앞에서 함께 보는 멀티플레이 방",
+  "scripts": { "start": "node server/index.mjs", "dev": "node server/index.mjs" },
+  "dependencies": { "ws": "^8.18.0" }
+}
